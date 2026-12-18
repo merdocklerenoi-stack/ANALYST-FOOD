@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Analyst Food</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_history">Historique</string>
+    <string name="nav_scanner">Scanner IA</string>
+    <string name="nav_recipes">Recettes</string>
+    <string name="nav_profile">Profil</string>
+    <string name="auth_title">Votre nutrition, éclairée par l\u2019IA</string>
+    <string name="auth_subtitle">Photographiez vos repas, obtenez une estimation claire des calories et macros, et suivez vos objectifs quotidiens.</string>
+    <string name="auth_google_cta">Continuer avec Google</string>
+    <string name="disclaimer_medical">Les estimations nutritionnelles sont fournies à titre informatif et ne remplacent pas un avis médical ou diététique.</string>
+</resources>

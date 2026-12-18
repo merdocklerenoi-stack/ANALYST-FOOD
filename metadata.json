@@ -1,0 +1,6 @@
+{
+  "name": "Analyst Food",
+  "description": "Application Android de nutrition intelligente avec scanner alimentaire par IA, suivi des calories et macronutriments, base de données internationale et africaine, recettes et progression.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

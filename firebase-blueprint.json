@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user profile summary and AI scan quota state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "planTier": { "type": "string", "enum": ["free", "premium"] },
+        "aiScansUsedToday": { "type": "integer" },
+        "aiScansDateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "firstName", "lastName", "email", "planTier", "aiScansUsedToday", "aiScansDateKey", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Anthropometric profile and calculated daily nutritional targets.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "gender": { "type": "string", "enum": ["FEMALE", "MALE", "OTHER"] },
+        "age": { "type": "integer" },
+        "currentWeightKg": { "type": "number" },
+        "heightCm": { "type": "integer" },
+        "targetWeightKg": { "type": "number" },
+        "activityLevel": { "type": "string", "enum": ["SEDENTARY", "LIGHT", "MODERATE", "ACTIVE", "VERY_ACTIVE"] },
+        "goal": { "type": "string", "enum": ["LOSE_WEIGHT", "GAIN_WEIGHT", "BUILD_MUSCLE", "MAINTAIN", "BALANCED_EATING"] },
+        "dailyCalorieTarget": { "type": "integer" },
+        "proteinTargetG": { "type": "integer" },
+        "carbsTargetG": { "type": "integer" },
+        "fatTargetG": { "type": "integer" },
+        "waterTargetMl": { "type": "integer" },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "gender", "age", "currentWeightKg", "heightCm", "targetWeightKg", "activityLevel", "goal", "dailyCalorieTarget", "proteinTargetG", "carbsTargetG", "fatTargetG", "waterTargetMl", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "FoodDatabaseItem": {
+      "title": "FoodDatabaseItem",
+      "description": "Nutritional entry for international, African, and user-added foods per 100g.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "User UID for custom foods or 'system'" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "origin": { "type": "string" },
+        "caloriesPer100g": { "type": "integer" },
+        "proteinPer100g": { "type": "number" },
+        "carbsPer100g": { "type": "number" },
+        "fatPer100g": { "type": "number" },
+        "fiberPer100g": { "type": "number" },
+        "defaultServingG": { "type": "integer" },
+        "servingDescription": { "type": "string" },
+        "estimated": { "type": "boolean" },
+        "custom": { "type": "boolean" },
+        "imageKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "origin", "caloriesPer100g", "proteinPer100g", "carbsPer100g", "fatPer100g", "fiberPer100g", "defaultServingG", "servingDescription", "estimated", "custom", "createdAt", "updatedAt"]
+    },
+    "LoggedMeal": {
+      "title": "LoggedMeal",
+      "description": "A logged meal with detected/selected items and macro totals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "mealType": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"] },
+        "dateKey": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "loggedAtEpochMs": { "type": "integer" },
+        "totalCalories": { "type": "integer" },
+        "totalProteinG": { "type": "number" },
+        "totalCarbsG": { "type": "number" },
+        "totalFatG": { "type": "number" },
+        "totalFiberG": { "type": "number" },
+        "localPhotoUri": { "type": "string" },
+        "confidenceNote": { "type": "string" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "mealType", "dateKey", "timeLabel", "loggedAtEpochMs", "totalCalories", "totalProteinG", "totalCarbsG", "totalFatG", "totalFiberG", "items", "createdAt", "updatedAt"]
+    },
+    "FoodScanRecord": {
+      "title": "FoodScanRecord",
+      "description": "Record of an AI multimodal meal photo analysis.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mealId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "overallConfidence": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "uncertaintyNotes": { "type": "string" },
+        "detectedItemsCount": { "type": "integer" },
+        "estimatedCalories": { "type": "integer" },
+        "modelUsed": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "overallConfidence", "uncertaintyNotes", "detectedItemsCount", "estimatedCalories", "modelUsed", "createdAt"]
+    },
+    "RecipeRecord": {
+      "title": "RecipeRecord",
+      "description": "User-saved or AI-generated smart nutrition recipe.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"] },
+        "african": { "type": "boolean" },
+        "vegetarian": { "type": "boolean" },
+        "highProtein": { "type": "boolean" },
+        "lowCalorie": { "type": "boolean" },
+        "prepTimeMinutes": { "type": "integer" },
+        "difficulty": { "type": "string", "enum": ["EASY", "MEDIUM", "HARD"] },
+        "calories": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "ingredients": { "type": "array" },
+        "steps": { "type": "array" },
+        "imageKey": { "type": "string" },
+        "aiGenerated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description", "category", "african", "vegetarian", "highProtein", "lowCalorie", "prepTimeMinutes", "difficulty", "calories", "proteinG", "carbsG", "fatG", "ingredients", "steps", "aiGenerated", "createdAt", "updatedAt"]
+    },
+    "WeightEntry": {
+      "title": "WeightEntry",
+      "description": "User body weight check-in record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "dateKey": { "type": "string" },
+        "note": { "type": "string" },
+        "recordedAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "weightKg", "dateKey", "recordedAtEpochMs", "createdAt"]
+    },
+    "DailyStatistic": {
+      "title": "DailyStatistic",
+      "description": "Aggregated daily nutrition and hydration summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "caloriesConsumed": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "fiberG": { "type": "number" },
+        "waterMl": { "type": "integer" },
+        "mealsCount": { "type": "integer" },
+        "calorieTarget": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "caloriesConsumed", "proteinG", "carbsG", "fatG", "fiberG", "waterMl", "mealsCount", "calorieTarget", "createdAt", "updatedAt"]
+    },
+    "NotificationPreferences": {
+      "title": "NotificationPreferences",
+      "description": "User notification reminder preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mealRemindersEnabled": { "type": "boolean" },
+        "weightRemindersEnabled": { "type": "boolean" },
+        "waterRemindersEnabled": { "type": "boolean" },
+        "dailySummaryEnabled": { "type": "boolean" },
+        "encouragementEnabled": { "type": "boolean" },
+        "breakfastHour": { "type": "integer" },
+        "lunchHour": { "type": "integer" },
+        "dinnerHour": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mealRemindersEnabled", "weightRemindersEnabled", "waterRemindersEnabled", "dailySummaryEnabled", "encouragementEnabled", "breakfastHour", "lunchHour", "dinnerHour", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User account and freemium daily scan counter."
+    },
+    "/user_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User anthropometric profile and nutritional targets."
+    },
+    "/food_database/{foodId}": {
+      "schema": { "$ref": "#/entities/FoodDatabaseItem" },
+      "description": "Custom and catalog food items."
+    },
+    "/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/LoggedMeal" },
+      "description": "User meal logs."
+    },
+    "/food_scans/{scanId}": {
+      "schema": { "$ref": "#/entities/FoodScanRecord" },
+      "description": "AI scan audit trail and confidence metadata."
+    },
+    "/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/RecipeRecord" },
+      "description": "Saved and AI-suggested recipes."
+    },
+    "/weight_history/{entryId}": {
+      "schema": { "$ref": "#/entities/WeightEntry" },
+      "description": "User weight history entries."
+    },
+    "/daily_statistics/{statId}": {
+      "schema": { "$ref": "#/entities/DailyStatistic" },
+      "description": "Daily nutrition and hydration stats."
+    },
+    "/notifications_preferences/{userId}": {
+      "schema": { "$ref": "#/entities/NotificationPreferences" },
+      "description": "Notification toggle preferences per user."
+    }
+  }
+}
